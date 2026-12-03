@@ -1,11 +1,17 @@
-# STAGE v1.22.1 remaining-ball counter patch
+# Pongbot Team Drill Studio STAGE v1.22.2
 
-This patch changes only the Team session UI and local visual countdown state.
+Only new feature: reorder drills within the left drill library by drag and drop.
 
-- Ball-count mode shows Remaining balls / Verbleibende Bälle.
-- The counter starts only after Send & Start succeeds.
-- It follows the drill ball sequence and each ball's BPM as a browser-side estimate.
-- Stop freezes the displayed count.
-- Switching to Time stops the displayed ball counter.
-- For targets not divisible by drill length, the effective complete-cycle total is displayed.
-- No changes to novaBluetooth.js, robot packets, D1, cloud profiles, incremental saving, or migrations.
+- Drag one library drill onto another to change the list order.
+- The ordering is per coach and remains when a search or filter is cleared.
+- While filtered, only matching drill positions are rearranged; hidden drills keep their relative positions.
+- The existing Save button persists the ordering independently of drill JSON.
+- Dragging a drill from the library into My sections still works as before.
+- No changes to Bluetooth, robot commands, timer, ball count, CSV, filters, or section behavior.
+
+## Migration (required before deploying)
+Run `migrations/0004_drill_library_order.sql` once in Cloudflare D1 database `pongbot-stage-db`.
+The migration creates one small order record per coaching profile, without rewriting drills.
+
+## Deployment
+Upload the extracted contents into the STAGE repository root. Do not upload `node_modules` or `dist`. Dashboard bindings remain unchanged; no Wrangler configuration is included.
