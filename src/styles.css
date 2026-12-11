@@ -21,3 +21,4 @@ main{--library-width:clamp(300px,21vw,430px);--sections-width:clamp(390px,29vw,6
 
 /* v1.22.2: visual feedback for reordering the existing drill list only */
 .list button.libraryDragging{opacity:.45}.list button.libraryDropTarget{outline:2px solid #bef264;outline-offset:-2px;background:#bef2641b!important}.list button[draggable=true]{cursor:grab}.list button[draggable=true]:active{cursor:grabbing}
+.sessionBanner{background:#ef4444;color:#fff;border-bottom-color:#fca5a5}.sessionBanner button{background:#fff;color:#111827;border-color:#fff}

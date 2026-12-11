@@ -12,6 +12,11 @@ const dec = new TextDecoder();
 const bytes = (...values) => new Uint8Array(values.flat());
 const hex = data => [...data].map(v => v.toString(16).padStart(2, '0')).join(' ');
 
+// Ball frequency (balls per second) exactly as transmitted to the robot.
+// The UI ball counter must use the same value, otherwise it drifts from the real robot.
+export const robotFrequency = ball => (Number(ball?.bpm) || 0) / 100 + 0.5;
+export const ballIntervalMs = ball => 1000 / robotFrequency(ball);
+
 export class NovaBluetooth {
   constructor(callback = () => {}) {
     this.cb = callback;
@@ -172,7 +177,7 @@ export class NovaBluetooth {
     view.setUint32(4, bottomRpm, true);
     view.setFloat32(8, (+ball.height + 50) / 150 * 50 - 20, true);
     view.setFloat32(12, (+ball.drop + 10) / 20 * 44 - 22, true);
-    view.setFloat32(16, +ball.bpm / 100 + 0.5, true);
+    view.setFloat32(16, robotFrequency(ball), true);
     view.setUint32(20, +ball.reps || 1, true);
     return new Uint8Array(buffer);
   }
