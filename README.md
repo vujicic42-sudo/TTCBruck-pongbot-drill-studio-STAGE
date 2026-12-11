@@ -1,4 +1,19 @@
-# Pongbot Team Drill Studio STAGE v1.22.2
+# Pongbot Team Drill Studio STAGE v1.23.0
+
+## v1.23.0 changes
+- Save reliability: all API calls detect an expired Cloudflare Access login (previously shown only as "Failed to fetch").
+  A red banner offers "Sign in again" (popup via `/api/session?reauth=1`); after login the save is retried automatically.
+- Unsaved changes are continuously backed up in the browser (localStorage) and offered for restore after reload/re-login.
+- The login session is checked every 2 minutes and when the tab becomes visible; a warning appears 10 minutes before expiry.
+- One automatic retry on network errors; failed-save log entries are queued locally and sent once the connection works.
+- Changes made while a save is in progress stay marked as unsaved (no silent loss).
+- Ball counter now uses the exact ball frequency sent to the robot and is timestamp-based (no drift in background tabs);
+  it also ends when the robot reports the drill batch as finished.
+- New level "NearNet" (filter, drill editor, CSV import). No database migration required.
+- New file: `functions/api/session.js`.
+
+---
+## v1.22.2
 
 Only new feature: reorder drills within the left drill library by drag and drop.
 
